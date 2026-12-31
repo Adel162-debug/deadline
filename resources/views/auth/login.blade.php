@@ -302,7 +302,7 @@
                 <button type="submit" class="submit-btn">Masuk</button>
             </form>
 
-            <form id="form-register" method="POST" action="{{ route('register') }}" class="{{ $initialTab === 'register' ? '' : 'hidden' }}">
+            <form id="form-register" method="POST" action="{{ url('register') }}" class="{{ $initialTab === 'register' ? '' : 'hidden' }}">
                 @csrf
                 <input type="hidden" name="form_type" value="register">
 
