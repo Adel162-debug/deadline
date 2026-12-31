@@ -49,9 +49,11 @@ class TaskController extends Controller
         if ($sort === 'title') {
             $query->orderBy('title', 'asc');
         } elseif ($sort === 'priority') {
-            $query->orderByRaw("FIELD(priority, 'High', 'Medium', 'Low')")->orderBy('deadline', 'asc');
+            $query->orderByRaw("CASE priority WHEN 'High' THEN 0 WHEN 'Medium' THEN 1 WHEN 'Low' THEN 2 ELSE 3 END")
+                  ->orderBy('deadline', 'asc');
         } else {
-            $query->orderByRaw("FIELD(status, 'Todo', 'Done')")->orderBy('deadline', 'asc');
+            $query->orderByRaw("CASE status WHEN 'Todo' THEN 0 WHEN 'Done' THEN 1 ELSE 2 END")
+                  ->orderBy('deadline', 'asc');
         }
 
         $tasks = $query->get();
@@ -70,6 +72,7 @@ class TaskController extends Controller
             'deadline' => ['required', 'date'],
             'priority' => ['required', 'in:Low,Medium,High'],
             'status' => ['required', 'in:Todo,Done'],
+            'category' => ['required', 'in:Kuliah,Lamaran,Pribadi'],
         ]);
 
         Task::create([...$validated, 'user_id' => Auth::id()]);
