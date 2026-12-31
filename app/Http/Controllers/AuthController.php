@@ -21,42 +21,45 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+
             return redirect()->intended(route('tasks.index'));
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau kata sandi tidak sesuai.',
-        ])->onlyInput('email');
+        return back()
+            ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
+            ->withInput($request->only('email', 'form_type'))
+            ->with('auth_tab', 'login');
     }
 
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:80'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'password' => ['required', 'min:8', 'confirmed'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::create([
+        User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('tasks.index')->with('success', 'Akun berhasil dibuat!');
+        return redirect()
+            ->route('login')
+            ->with('success', 'Akun berhasil dibuat. Silakan masuk.')
+            ->with('auth_tab', 'login');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Kamu telah keluar dari akun.');
+        return redirect()->route('login');
     }
 }
