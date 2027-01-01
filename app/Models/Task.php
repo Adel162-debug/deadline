@@ -16,6 +16,7 @@ class Task extends Model
         'deadline',
         'priority',
         'status',
+        'category',
     ];
 
     protected $casts = [
@@ -25,17 +26,5 @@ class Task extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
-    }
-
-    public function getCategoryAttribute(): string
-    {
-        $text = strtolower($this->title . ' ' . ($this->description ?? ''));
-        if (preg_match('/magang|intern|lamar|portofolio|linkedin|interview|\bcv\b/', $text)) {
-            return 'Lamaran';
-        }
-        if (preg_match('/kuliah|dosen|skripsi|kelas|kuis|presentasi|makalah|ujian/', $text)) {
-            return 'Kuliah';
-        }
-        return 'Pribadi';
     }
 }
