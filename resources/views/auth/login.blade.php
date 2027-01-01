@@ -277,7 +277,7 @@
                 </div>
             @endif
 
-            <form id="form-login" method="POST" action="{{ route('login') }}" class="{{ $initialTab === 'login' ? '' : 'hidden' }}">
+            <form id="form-login" method="POST" action="{{ route('login.post') }}" class="{{ $initialTab === 'login' ? '' : 'hidden' }}">
                 @csrf
                 <input type="hidden" name="form_type" value="login">
 
@@ -292,8 +292,9 @@
                         <input type="password" id="login-password" name="password" class="form-control has-toggle" placeholder="Masukkan kata sandi" required>
                         <button type="button" class="password-toggle" onclick="togglePassword('login-password', this)" aria-label="Tampilkan kata sandi">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
                             </svg>
                         </button>
                     </div>
@@ -302,7 +303,7 @@
                 <button type="submit" class="submit-btn">Masuk</button>
             </form>
 
-            <form id="form-register" method="POST" action="{{ url('register') }}" class="{{ $initialTab === 'register' ? '' : 'hidden' }}">
+            <form id="form-register" method="POST" action="{{ route('register.post') }}" class="{{ $initialTab === 'register' ? '' : 'hidden' }}">
                 @csrf
                 <input type="hidden" name="form_type" value="register">
 
@@ -322,8 +323,9 @@
                         <input type="password" id="register-password" name="password" class="form-control has-toggle" placeholder="Minimal 8 karakter" required>
                         <button type="button" class="password-toggle" onclick="togglePassword('register-password', this)" aria-label="Tampilkan kata sandi">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
                             </svg>
                         </button>
                     </div>
@@ -335,8 +337,9 @@
                         <input type="password" id="register-password-confirmation" name="password_confirmation" class="form-control has-toggle" placeholder="Ulangi kata sandi" required>
                         <button type="button" class="password-toggle" onclick="togglePassword('register-password-confirmation', this)" aria-label="Tampilkan kata sandi">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
                             </svg>
                         </button>
                     </div>
@@ -348,6 +351,17 @@
     </div>
 
     <script>
+        const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>`;
+
+        const EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>`;
+
         function switchTab(tab) {
             const isRegister = tab === 'register';
 
@@ -380,17 +394,7 @@
             const input = document.getElementById(inputId);
             const isHidden = input.type === 'password';
             input.type = isHidden ? 'text' : 'password';
-
-            btn.innerHTML = isHidden
-                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                   </svg>`
-                : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                   </svg>`;
+            btn.innerHTML = isHidden ? EYE_OPEN_SVG : EYE_OFF_SVG;
         }
     </script>
 </body>
